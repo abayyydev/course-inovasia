@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Course Inovasia</string>
+    <string name="title_activity_main">Course Inovasia</string>
+    <string name="package_name">com.lmsinovasia</string>
+    <string name="custom_url_scheme">com.lmsinovasia</string>
+</resources>
