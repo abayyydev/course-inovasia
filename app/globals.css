@@ -1,0 +1,543 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography"; /* ✨ INI KUNCI UTAMANYA: Mengaktifkan class 'prose' agar teks HTML rapi */
+
+@config "../tailwind.config.ts";
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+}
+.dark .glass-panel {
+  background: rgba(28, 28, 46, 0.95);
+}
+
+.mesh-gradient {
+  background-color: #f6f6f8;
+  background-image: 
+      radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(242,65%,44%,1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(338,22%,25%,1) 0, transparent 50%);
+  background-size: 100% 100%;
+}
+
+.dark .mesh-gradient {
+  background-color: #13131f;
+  background-image: 
+      radial-gradient(at 10% 30%, hsla(242, 65%, 44%, 0.25) 0px, transparent 50%),
+      radial-gradient(at 90% 10%, hsla(260, 60%, 60%, 0.15) 0px, transparent 50%);
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* ==============================================================
+   SMOOTH SCROLLING & HEADING JUMP-LINKS (PERSIS INSTRUCTOR)
+   ============================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset agar heading tidak tertutup fixed navbar saat melompat */
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Landing target scroll & flash animation sama persis dengan Instructor Article Builder */
+.heading-landing-target {
+  scroll-margin-top: 100px !important;
+  animation: headingFlashEffect 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes headingFlashEffect {
+  0% {
+    background-color: rgba(0, 188, 212, 0.35);
+    box-shadow: 0 0 0 8px rgba(0, 188, 212, 0.35);
+    border-radius: 12px;
+  }
+  60% {
+    background-color: rgba(0, 188, 212, 0.12);
+    box-shadow: 0 0 0 4px rgba(0, 188, 212, 0.15);
+    border-radius: 12px;
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: none;
+  }
+}
+
+:target {
+  scroll-margin-top: 100px !important;
+  animation: headingFlashEffect 2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
+/* ==============================================================
+   DAFTAR ISI (TOC CARD) RAPIH & PERSIS INSTRUCTOR (ANTI-RATA TENGAH)
+   ============================================================== */
+.ida-toc-card,
+[data-type="toc-card"] {
+  display: block !important;
+  margin: 2rem 0 !important;
+  padding: 1.5rem !important;
+  border-radius: 1.5rem !important;
+  background: linear-gradient(135deg, rgba(236, 254, 255, 0.85) 0%, rgba(255, 255, 255, 0.95) 50%, rgba(248, 250, 252, 0.9) 100%) !important;
+  border: 2px solid rgba(0, 188, 212, 0.3) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 188, 212, 0.08), 0 8px 10px -6px rgba(0, 188, 212, 0.04) !important;
+  text-align: left !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.dark .ida-toc-card,
+.dark [data-type="toc-card"] {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(22, 32, 46, 0.95) 50%, rgba(15, 23, 42, 0.9) 100%) !important;
+  border-color: rgba(0, 188, 212, 0.25) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Pastikan seluruh elemen, wrapper, header, dan teks di dalam kartu TOC SELALU rata kiri */
+.ida-toc-card,
+.ida-toc-card *,
+[data-type="toc-card"],
+[data-type="toc-card"] * {
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
+
+/* Hilangkan paksa bullet disc bawaan Tailwind prose pada list TOC */
+.ida-toc-card ul,
+[data-type="toc-card"] ul,
+.prose .ida-toc-card ul,
+.prose [data-type="toc-card"] ul {
+  list-style: none !important;
+  list-style-type: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+  text-align: left !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.ida-toc-card li,
+[data-type="toc-card"] li,
+.prose .ida-toc-card li,
+.prose [data-type="toc-card"] li {
+  list-style: none !important;
+  list-style-type: none !important;
+  margin: 0.25rem 0 !important;
+  padding: 0 !important;
+  text-align: left !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.ida-toc-card li::before,
+[data-type="toc-card"] li::before,
+.prose .ida-toc-card li::before,
+.prose [data-type="toc-card"] li::before {
+  display: none !important;
+  content: "" !important;
+}
+
+/* Link TOC: Wajib flex selebar 100% baris (kiri: bullet + judul bab, kanan: chevron icon) */
+.ida-toc-card a,
+[data-type="toc-card"] a,
+.prose .ida-toc-card a,
+.prose [data-type="toc-card"] a {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  text-align: left !important;
+  padding: 0.35rem 0.65rem !important;
+  border-radius: 0.65rem !important;
+  transition: all 0.2s ease !important;
+}
+
+.ida-toc-card a::before,
+[data-type="toc-card"] a::before,
+.prose .ida-toc-card a::before,
+.prose [data-type="toc-card"] a::before {
+  display: none !important;
+  content: "" !important;
+}
+
+.ida-toc-card a:hover,
+[data-type="toc-card"] a:hover {
+  text-decoration: none !important;
+}
+
+
+/* ==============================================================
+   KARTU KELAS LANJUTAN DI DALAM ARTIKEL (.ida-course-continuation-card)
+   ============================================================== */
+.ida-course-continuation-card {
+  margin: 2.5rem 0;
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.08) 0%, rgba(59, 130, 246, 0.05) 50%, rgba(248, 250, 252, 0.95) 100%);
+  border: 1.5px solid rgba(0, 188, 212, 0.35);
+  box-shadow: 0 10px 30px -5px rgba(0, 188, 212, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark .ida-course-continuation-card {
+  background: linear-gradient(135deg, rgba(6, 182, 212, 0.15) 0%, rgba(30, 41, 59, 0.9) 100%);
+  border-color: rgba(0, 188, 212, 0.4);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5);
+}
+
+.ida-course-continuation-card:hover {
+  border-color: #00BCD4;
+  box-shadow: 0 14px 35px -5px rgba(0, 188, 212, 0.25);
+  transform: translateY(-2px);
+}
+
+.ida-course-continuation-card .continuation-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  background: rgba(0, 188, 212, 0.15);
+  color: #00BCD4;
+  margin-bottom: 0.75rem;
+}
+
+.ida-course-continuation-card h3,
+.ida-course-continuation-card h4 {
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: #0f172a !important;
+  margin-top: 0 !important;
+  margin-bottom: 0.5rem !important;
+  line-height: 1.3 !important;
+}
+
+.dark .ida-course-continuation-card h3,
+.dark .ida-course-continuation-card h4 {
+  color: #f8fafc !important;
+}
+
+.ida-course-continuation-card p {
+  font-size: 0.95rem !important;
+  color: #64748b !important;
+  margin-bottom: 1.25rem !important;
+  line-height: 1.6 !important;
+}
+
+.dark .ida-course-continuation-card p {
+  color: #94a3b8 !important;
+}
+
+.ida-course-continuation-card a.cta-btn,
+.ida-course-continuation-card .continuation-cta,
+.ida-course-continuation-card a[href*="/course"],
+.ida-course-continuation-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: #00BCD4;
+  color: #ffffff !important;
+  font-size: 0.925rem;
+  font-weight: 700;
+  border-radius: 0.75rem;
+  text-decoration: none !important;
+  box-shadow: 0 4px 15px rgba(0, 188, 212, 0.35);
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.ida-course-continuation-card a.cta-btn:hover,
+.ida-course-continuation-card .continuation-cta:hover,
+.ida-course-continuation-card a[href*="/course"]:hover,
+.ida-course-continuation-card button:hover {
+  background: #00acc1;
+  box-shadow: 0 6px 20px rgba(0, 188, 212, 0.45);
+  transform: translateY(-1px);
+}
+
+/* ==============================================================
+   KARTU CUPLIKAN MATERI & SECTION (.ida-material-mention-card & .ida-section-mention-card)
+   ============================================================== */
+.ida-material-mention-card,
+.ida-section-mention-card,
+[data-type="material-link"],
+[data-type="section-link"] {
+  margin: 1.5rem 0 !important;
+  padding: 1.25rem 1.5rem !important;
+  border-radius: 1rem !important;
+  background: #0f172a !important;
+  border: 1.5px solid rgba(6, 182, 212, 0.4) !important;
+  box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.35), 0 4px 10px -2px rgba(0, 188, 212, 0.1) !important;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: #f8fafc !important;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ida-material-mention-card:hover,
+.ida-section-mention-card:hover,
+[data-type="material-link"]:hover,
+[data-type="section-link"]:hover {
+  border-color: rgba(0, 229, 255, 0.7) !important;
+  box-shadow: 0 14px 30px -5px rgba(2, 6, 23, 0.45), 0 6px 16px -2px rgba(0, 188, 212, 0.2) !important;
+  transform: translateY(-1px);
+}
+
+.ida-material-mention-card .mention-icon,
+.ida-section-mention-card .mention-icon,
+[data-type="material-link"] .mention-icon,
+[data-type="section-link"] .mention-icon,
+.ida-material-mention-card .material-symbols-outlined,
+.ida-section-mention-card .material-symbols-outlined {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+  background: rgba(6, 182, 212, 0.15) !important;
+  color: #00e5ff !important;
+  flex-shrink: 0;
+}
+
+.ida-material-mention-card p,
+.ida-section-mention-card p,
+[data-type="material-link"] p,
+[data-type="section-link"] p {
+  margin: 0 !important;
+  color: #94a3b8 !important;
+  font-size: 0.875rem !important;
+  line-height: 1.45 !important;
+}
+
+.ida-material-mention-card h3,
+.ida-material-mention-card h4,
+.ida-section-mention-card h3,
+.ida-section-mention-card h4,
+[data-type="material-link"] h3,
+[data-type="material-link"] h4,
+[data-type="section-link"] h3,
+[data-type="section-link"] h4 {
+  margin: 0 0 0.25rem 0 !important;
+  color: #f8fafc !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+}
+
+.ida-material-mention-card a,
+.ida-section-mention-card a,
+.ida-material-mention-card .btn,
+.ida-section-mention-card .btn,
+[data-type="material-link"] a,
+[data-type="section-link"] a,
+[data-type="material-link"] .btn,
+[data-type="section-link"] .btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.625rem 1.15rem !important;
+  border-radius: 0.75rem !important;
+  background: #00bcd4 !important;
+  color: #020617 !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  border: none !important;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ida-material-mention-card a:hover,
+.ida-section-mention-card a:hover,
+.ida-material-mention-card .btn:hover,
+.ida-section-mention-card .btn:hover,
+[data-type="material-link"] a:hover,
+[data-type="section-link"] a:hover,
+[data-type="material-link"] .btn:hover,
+[data-type="section-link"] .btn:hover {
+  background: #22d3ee !important;
+  color: #020617 !important;
+  text-decoration: none !important;
+  box-shadow: 0 6px 18px rgba(0, 229, 255, 0.35);
+}
+
+@media (max-width: 640px) {
+  .ida-material-mention-card,
+  .ida-section-mention-card,
+  [data-type="material-link"],
+  [data-type="section-link"] {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.125rem !important;
+  }
+
+  .ida-material-mention-card a,
+  .ida-section-mention-card a,
+  .ida-material-mention-card .btn,
+  .ida-section-mention-card .btn,
+  [data-type="material-link"] a,
+  [data-type="section-link"] a {
+    width: 100%;
+  }
+}
+
+
+/* ==============================================================
+   HYPERLINK TEKS INLINE DI DALAM ARTIKEL (.ida-course-link)
+   ============================================================== */
+.prose a.ida-course-link,
+.prose a:not(.ida-toc-card a):not(.ida-course-continuation-card a):not(.ida-material-mention-card a):not(.ida-section-mention-card a) {
+  color: #0891b2;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgba(8, 145, 178, 0.4);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+.prose a.ida-course-link:hover,
+.prose a:not(.ida-toc-card a):not(.ida-course-continuation-card a):not(.ida-material-mention-card a):not(.ida-section-mention-card a):hover {
+  color: #0e7490;
+  text-decoration-color: #0891b2;
+}
+
+.dark .prose a.ida-course-link,
+.dark .prose a:not(.ida-toc-card a):not(.ida-course-continuation-card a):not(.ida-material-mention-card a):not(.ida-section-mention-card a) {
+  color: #22d3ee;
+  text-decoration-color: rgba(34, 211, 238, 0.45);
+}
+
+.dark .prose a.ida-course-link:hover,
+.dark .prose a:not(.ida-toc-card a):not(.ida-course-continuation-card a):not(.ida-material-mention-card a):not(.ida-section-mention-card a):hover {
+  color: #67e8f9;
+  text-decoration-color: #22d3ee;
+}
+
+/* Perataan & Dimensi Gambar pada Canvas Artikel Materi */
+.article-canvas img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+.article-canvas img[data-align="left"] {
+  display: block;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+
+.article-canvas img[data-align="right"] {
+  display: block;
+  margin-left: auto !important;
+  margin-right: 0 !important;
+}
+
+.article-canvas img[data-align="center"] {
+  display: block;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Centering hanya berlaku pada img (display: block; margin-inline: auto) dan .custom-caption,
+   tidak pernah memaksa text-align: center pada paragraf <p> teks biasa */
+
+
+/* ==============================================================
+   ANTI-INSPECT & SELECTION LOCKDOWN (Hanya aktif di Production main)
+   ============================================================== */
+html.inspect-locked *,
+html.inspect-locked *::before,
+html.inspect-locked *::after,
+body.inspect-locked *,
+body.inspect-locked *::before,
+body.inspect-locked *::after {
+  -webkit-user-drag: none;
+}
+
+html.inspect-locked body,
+body.inspect-locked {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Tetap izinkan input, textarea, dan editor mengetik secara normal */
+input,
+textarea,
+[contenteditable="true"],
+.allow-select {
+  -webkit-user-select: text !important;
+  -moz-user-select: text !important;
+  -ms-user-select: text !important;
+  user-select: text !important;
+}
+
+html.inspect-locked img,
+body.inspect-locked img {
+  -webkit-user-drag: none;
+  user-drag: none;
+}
