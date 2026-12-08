@@ -1,4 +1,4 @@
-package com.lmsinovasia;
+package com.inovasia.course;
 
 import com.getcapacitor.BridgeActivity;
 
